@@ -6,7 +6,7 @@
 
 A personal AI agent and dashboard for freelance developers, built to grow into a multi-user SaaS.
 
-`Status: Phase 2 complete (architecture, documentation only)`  |  `Phase 3 (build) awaiting approval`
+`Status: Phase 3 foundation scaffolded (no product features yet)`  |  `Architecture: docs/architecture`
 
 </div>
 
@@ -174,22 +174,25 @@ flowchart LR
 
 ## 6. Repository layout
 
-This is the proposed structure for Phase 3. Nothing below exists yet.
+A pnpm monorepo. The scaffold exists; the packages contain foundations and interfaces only, not product features.
 
 ```
-leadclaw/
+.
   apps/
-    web/          Next.js dashboard and thin API layer
-    worker/       Node.js worker: scheduler, pipelines, sender
+    web/            Next.js App Router dashboard and thin API layer
+    worker/         Node.js worker: pg-boss queue, scheduler, pipelines (skeleton)
   packages/
-    core/         Domain rules, state machines, policy engine, scoring arithmetic
-    connectors/   One adapter per source, plus the SourcePolicy registry
-    ai/           Provider interface, prompts, JSON schemas, verifiers
-    db/           Typed queries, repositories, tenant scoping
-    observability/  Logger, error reporting, metrics
+    core/           Domain types, env validation (Zod), scoring tiers
+    connectors/     Connector and SourcePolicy interfaces (no adapters yet)
+    ai/             LLMProvider interface and Anthropic provider
+    db/             Drizzle client factory, schema (empty), tenant-scoped repositories later
+    observability/  Pino structured logger
   supabase/
-    migrations/   Versioned, forward-only SQL
-  docs/           Architecture documents (already written)
+    config.toml
+    migrations/     Versioned, forward-only SQL
+  docs/             Architecture and setup documents
+  scripts/          Helper scripts
+  .github/workflows/ CI
 ```
 
 **Import rules, enforced by lint**
@@ -404,7 +407,7 @@ A daily report is delivered by Telegram or email.
 
 ## 13. Getting started
 
-> No application code exists yet. This section describes what Phase 3 will set up, so you can prepare your machine and accounts now.
+> The foundation is scaffolded. See `docs/setup/getting-started.md` for the exact commands and what has and has not been verified.
 
 ### Prerequisites
 
@@ -472,7 +475,7 @@ Legal baselines for email are summarized in `docs/architecture/07-SECURITY-PRIVA
 
 ## 16. Project status and open decisions
 
-**Phase 2 is documentation only.** No code, migrations or packages exist, and Phase 3 does not begin until you approve.
+**Phase 3 has started with the foundation only.** The scaffold exists (monorepo, tooling, interfaces); no product features, migrations or integrations are implemented. The decisions below are still open and several affect later work.
 
 Readiness for Phase 3: **75 out of 100, conditional go.**
 

@@ -1,0 +1,17 @@
+# Minimal Supabase CLI config. Run `supabase init` only if you want the full
+# generated template; do not overwrite this without comparing.
+project_id = "leadclaw-ai"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+# The pg-boss schema ("pgboss") must never be added here.
+
+[db]
+port = 54322
+major_version = 17
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"

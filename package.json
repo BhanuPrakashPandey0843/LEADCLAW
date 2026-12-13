@@ -1,0 +1,30 @@
+{
+  "name": "leadclaw-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LeadClaw AI: freelance lead discovery, qualification and human-approved outreach.",
+  "engines": {
+    "node": ">=22.12.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @leadclaw/web dev",
+    "build": "pnpm -r --workspace-concurrency=1 build",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "test:e2e": "pnpm --filter @leadclaw/web test:e2e",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "worker:dev": "pnpm --filter @leadclaw/worker dev",
+    "validate": "pnpm typecheck && pnpm lint && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "eslint": "^10.0.0",
+    "prettier": "^3.6.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.40.0"
+  },
+  "packageManager": "pnpm@12.29.0+sha512.deae9ae2928a517c74b622f46829a861265c024d8a26f0900d551a894f026951b8c3a8bfa09cccda152d354adae29fdea33667f67ad6b19c079450a5239a2871"
+}

@@ -1,10 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  experimental: {
-    agentFeedback: true,
-  },
+  // Workspace packages export TypeScript source, so Next must compile them.
+  transpilePackages: ["@leadclaw/core"],
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
