@@ -2,13 +2,7 @@ packages:
   - "apps/*"
   - "packages/*"
 
-# pnpm 10 blocks dependency install scripts by default. Allow only the
-# packages that genuinely need a native build or binary download.
+# pnpm 10 and later block dependency install scripts unless they are allowed here.
+# esbuild needs its install script to put its native binary in place.
 allowBuilds:
-  esbuild: set this to true or false
-
-onlyBuiltDependencies:
-  - "@tailwindcss/oxide"
-  - sharp
-  - unrs-resolver
-  - esbuild
+  esbuild: true

@@ -11,11 +11,12 @@
   "scripts": {
     "build": "tsc --noEmit",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src drizzle.config.ts",
+    "lint": "eslint src tests drizzle.config.ts",
     "test": "vitest run --passWithNoTests",
     "db:introspect": "drizzle-kit pull"
   },
   "dependencies": {
+    "@leadclaw/core": "workspace:*",
     "drizzle-orm": "^0.44.0",
     "pg": "^8.13.0"
   },

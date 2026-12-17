@@ -1,6 +1,12 @@
 import { expect, test } from "@playwright/test";
 
-test("home page renders the app name", async ({ page }) => {
+test("a signed-out visitor to the root lands on sign-in", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "LeadClaw AI" })).toBeVisible();
+  await expect(page).toHaveURL(/\/sign-in$/);
+});
+
+test("sign-in links to account creation", async ({ page }) => {
+  await page.goto("/sign-in");
+  await page.getByRole("link", { name: "Create an account" }).click();
+  await expect(page.getByRole("heading", { name: "Create your account" })).toBeVisible();
 });

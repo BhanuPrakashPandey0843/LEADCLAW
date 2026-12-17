@@ -3,33 +3,58 @@
 
 @custom-variant dark (@media (prefers-color-scheme: dark));
 
+/*
+ * LeadClaw "field ledger" palette: paper and ink for working surfaces, one ember accent
+ * for action and attention, moss for done, ochre for needs attention. Colour is defined
+ * here once; components use the tokens and never hard-code hex values.
+ * The reasoning is in docs/frontend/DESIGN-SYSTEM.md.
+ */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --border: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --radius: 0.625rem;
+  color-scheme: light;
+  --background: #f4efe4;
+  --surface: #fbf8f1;
+  --foreground: #1a1812;
+  --muted: #ebe5d6;
+  --muted-foreground: #6e675a;
+  --border: #ddd5c3;
+  --ring: #b8421c;
+  --primary: #b8421c;
+  --primary-foreground: #fff8f3;
+  --ember: #b8421c;
+  --ember-soft: #f4dccf;
+  --moss: #2f6b4c;
+  --moss-soft: #d7e8dc;
+  --ochre: #7d5210;
+  --ochre-soft: #f1e2bf;
+  --grid: rgb(26 24 18 / 0.075);
+  --radius: 0.75rem;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --border: oklch(1 0 0 / 12%);
-    --ring: oklch(0.556 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
+    color-scheme: dark;
+    --background: #14130f;
+    --surface: #1c1b16;
+    --foreground: #f1ebdd;
+    --muted: #27251e;
+    --muted-foreground: #a69e8c;
+    --border: #36332b;
+    --ring: #f0704a;
+    --primary: #f0704a;
+    --primary-foreground: #1d0f08;
+    --ember: #f0704a;
+    --ember-soft: #3a2119;
+    --moss: #7cc29a;
+    --moss-soft: #1d3428;
+    --ochre: #e3b35c;
+    --ochre-soft: #3a2e16;
+    --grid: rgb(241 235 221 / 0.05);
   }
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
@@ -37,12 +62,60 @@
   --color-ring: var(--ring);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-ember: var(--ember);
+  --color-ember-soft: var(--ember-soft);
+  --color-moss: var(--moss);
+  --color-moss-soft: var(--moss-soft);
+  --color-ochre: var(--ochre);
+  --color-ochre-soft: var(--ochre-soft);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-fraunces);
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
+  /* Faint dot grid, like squared paper in a field notebook. */
+  background-image: radial-gradient(circle at 1px 1px, var(--grid) 1px, transparent 0);
+  background-size: 24px 24px;
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--ember-soft);
+  color: var(--foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* One entrance motion for the whole app: a short rise and fade. Elements stagger with an inline delay. */
+@keyframes ledger-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: ledger-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

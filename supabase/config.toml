@@ -15,3 +15,17 @@ major_version = 17
 [auth]
 enabled = true
 site_url = "http://localhost:3000"
+# Without this, the emailed link cannot return to the app's callback.
+additional_redirect_urls = ["http://localhost:3000/auth/callback"]
+
+[auth.email]
+otp_length = 6
+
+# New and returning users both get the code and the link.
+[auth.email.template.magic_link]
+subject = "Your LeadClaw sign-in code"
+content_path = "./supabase/templates/sign-in.html"
+
+[auth.email.template.confirmation]
+subject = "Your LeadClaw sign-in code"
+content_path = "./supabase/templates/sign-in.html"

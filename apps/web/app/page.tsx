@@ -1,16 +1,6 @@
-import { APP_NAME } from "@leadclaw/core";
-import { Button } from "@/components/ui/button";
+import { redirect } from "next/navigation";
 
+/** The proxy sends signed-out visitors to /sign-in, so the root only needs to reach the dashboard. */
 export default function Home() {
-  return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
-      <h1 className="text-3xl font-semibold tracking-tight">{APP_NAME}</h1>
-      <p className="max-w-md text-muted-foreground">
-        Foundation is in place. The dashboard has not been built yet.
-      </p>
-      <Button variant="outline" disabled>
-        Dashboard coming soon
-      </Button>
-    </main>
-  );
+  redirect("/dashboard");
 }
