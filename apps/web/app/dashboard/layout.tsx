@@ -21,7 +21,9 @@ export default function DashboardLayout({ children }: { readonly children: React
           <Link href="/dashboard" className="block px-3">
             <Wordmark />
           </Link>
-          <DashboardNav groups={NAV_GROUPS} />
+          <Suspense fallback={null}>
+            <DashboardNav groups={NAV_GROUPS} />
+          </Suspense>
         </div>
         <div className="space-y-4">
           <ApprovalNote />
@@ -41,7 +43,9 @@ export default function DashboardLayout({ children }: { readonly children: React
           </Suspense>
         </div>
         <div className="px-5 pb-3">
-          <DashboardNavBar groups={NAV_GROUPS} />
+          <Suspense fallback={null}>
+            <DashboardNavBar groups={NAV_GROUPS} />
+          </Suspense>
         </div>
       </header>
 

@@ -61,10 +61,22 @@ export async function verifySignInCode(_previous: CodeState, formData: FormData)
 
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.auth.verifyOtp({ email: email.data, token: code.data, type: "email" });
-  if (error) return { message: "That code is wrong or has expired. Check it or send a new one." };
+  if (error) {
+    // The member sees a plain-language message. The real reason is written to the server log.
+    console.error("[auth] could not verify the sign-in code", {
+      status: error.status,
+      code: error.code,
+      message: error.message,
+    });
+    return { message: "That code is wrong or has expired. Check it or send a new one." };
+  }
 
   const { error: membershipError } = await supabase.rpc("ensure_membership");
   if (membershipError) {
+    console.error("[auth] could not prepare the workspace", {
+      code: membershipError.code,
+      message: membershipError.message,
+    });
     await supabase.auth.signOut();
     return { message: "We could not prepare your workspace. Send a new code and try again." };
   }

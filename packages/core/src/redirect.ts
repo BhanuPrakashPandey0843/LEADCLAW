@@ -7,6 +7,15 @@
 export function safeInternalPath(value: string | null | undefined, fallback = "/dashboard"): string {
   if (value === null || value === undefined) return fallback;
   if (!value.startsWith("/") || value.startsWith("//")) return fallback;
-  if (value.includes("\\") || /[\u0000-\u001f\u007f]/.test(value)) return fallback;
+  if (value.includes("\\") || hasControlCharacter(value)) return fallback;
   return value;
+}
+
+/** True when the text holds a control character: code 0 to 31, or 127. */
+function hasControlCharacter(text: string): boolean {
+  for (let index = 0; index < text.length; index += 1) {
+    const code = text.charCodeAt(index);
+    if (code <= 0x1f || code === 0x7f) return true;
+  }
+  return false;
 }

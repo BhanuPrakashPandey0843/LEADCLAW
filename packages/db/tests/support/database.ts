@@ -100,7 +100,7 @@ export async function createTestDatabase(adminUrl: string): Promise<TestDatabase
       try {
         await client.query(sql);
       } catch (error) {
-        throw new Error(`Migration ${file} failed: ${(error as Error).message}`);
+        throw new Error(`Migration ${file} failed: ${(error as Error).message}`, { cause: error });
       }
     }
   } catch (error) {

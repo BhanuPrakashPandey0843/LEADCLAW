@@ -1,6 +1,6 @@
 import { parseEnv, workerEnvSchema } from "@leadclaw/core";
 import { createLogger } from "@leadclaw/observability";
-import { PgBoss } from "pg-boss";
+import type PgBoss from "pg-boss";
 import { startBoss } from "./queue";
 
 async function main(): Promise<void> {

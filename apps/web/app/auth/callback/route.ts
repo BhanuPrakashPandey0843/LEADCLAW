@@ -24,11 +24,21 @@ export async function GET(request: NextRequest) {
   const supabase = await createSupabaseServerClient();
   const { error: sessionError } = await supabase.auth.exchangeCodeForSession(code);
   if (sessionError) {
+    // Usually the link was opened in a different browser from the one that asked for it.
+    console.error("[auth] could not exchange the sign-in link", {
+      status: sessionError.status,
+      code: sessionError.code,
+      message: sessionError.message,
+    });
     return NextResponse.redirect(new URL("/sign-in?error=link-expired", APP_BASE_URL));
   }
 
   const { error: membershipError } = await supabase.rpc("ensure_membership");
   if (membershipError) {
+    console.error("[auth] could not prepare the workspace after the link", {
+      code: membershipError.code,
+      message: membershipError.message,
+    });
     return NextResponse.redirect(new URL("/sign-in?error=setup", APP_BASE_URL));
   }
 

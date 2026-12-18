@@ -1,5 +1,5 @@
 import type { Logger } from "@leadclaw/observability";
-import { PgBoss } from "pg-boss";
+import PgBoss from "pg-boss";
 
 /**
  * Start the pg-boss queue on a DIRECT or session-mode Postgres connection.
