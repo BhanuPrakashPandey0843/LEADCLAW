@@ -103,3 +103,63 @@ Date: 2026-12-17
 - `supabase/config.toml` now allows the callback URL and uses `supabase/templates/sign-in.html`. A hosted Supabase project needs the same settings entered in its dashboard.
 - Replaced the outdated home e2e test, which expected a heading that no longer exists.
 - **Not run.** Typecheck, lint, build, e2e and a real sign-in are still to be checked.
+
+---
+
+## 003: Sign-up, manual capture, and the lead pages
+
+Date: 2026-12-18
+Scope: sign-up and sign-in, the manual capture backend, the Discover, Qualified leads and lead detail pages, and two form fixes. Database changes are in migration `20261218100000_manual_capture.sql`.
+
+### What changed
+
+| File | Change | Why |
+|---|---|---|
+| `packages/core/src/capture.ts` (new) | Link canonicalization, text normalization, the capture form rules | One place for the rules that decide whether a post is a repeat |
+| `packages/core/src/capture.test.ts` (new) | Tests for the rules above | Runs with `pnpm --filter @leadclaw/core test` |
+| `supabase/migrations/20261218100000_manual_capture.sql` (new) | `capture_manual_post`: records a post and its lead in one transaction, and recognises repeats | Atomic capture, enforced by the database |
+| `supabase/templates/sign-in.html` (new) | Email template with the six-digit code | The config referenced this file, which was missing |
+| `apps/web/components/auth/email-code-form.tsx` (new) | Shared sign-in and sign-up: email, then code or link, with resend and change email | Sign-in had no code field, and sign-up had no page |
+| `apps/web/app/sign-up/page.tsx` (new) | Sign-up page | The browser tests expected it |
+| `apps/web/app/sign-in/*` | Uses the shared form; links to sign-up | One flow for both |
+| `apps/web/lib/form-submit.ts` (new) | `handOff`: submits through a handler | Keeps typed values when the server returns an error |
+| `apps/web/app/dashboard/discover/*` (new) | Capture form, recent captures, server action | First real data path |
+| `apps/web/app/dashboard/leads/*` (new) | Qualified leads list and lead detail | Shows captured leads once scoring exists |
+| `apps/web/lib/leads.ts`, `format.ts`, `lead-labels.ts` (new) | Read-only loaders and display labels | Keeps pages thin |
+| `apps/web/components/ui/local-time.tsx` (new) | Timestamps in the viewer's time zone | The server cannot know the viewer's zone |
+| `apps/web/app/dashboard/error.tsx`, `not-found.tsx` (new) | Error and not-found pages | Edge cases must not show raw errors |
+| `apps/web/app/dashboard/profile/profile-form.tsx`, `searches/search-form.tsx` | Submit through `handOff` | Fixes lost input after a validation error |
+| `apps/web/app/dashboard/searches/*` | Confirmation before deleting a search | Deletion cannot be undone |
+| `apps/web/lib/navigation.ts` | Discover and Qualified leads are live | Matches the pages that now exist |
+| `apps/web/e2e/sign-up.spec.ts` (new) | Signed-out checks for sign-up and the new pages | No account needed |
+| `.env.example` | Adds the `NEXT_PUBLIC_` names the web app reads | The root example used different names |
+| `docs/setup/owner-steps.md` (new) | Owner checklist with status | Tracks what needs you |
+
+### Decisions and reasons
+
+- **Forms use `handOff`, not `action`.** React clears uncontrolled fields after any form action, including one that returned a validation error. Submitting through a handler keeps what the member typed. The cost is that forms need JavaScript. This is acceptable for a signed-in dashboard.
+- **A repeat is recognised in the database.** The same link returns the existing lead. The same text under a new link joins the existing lead. Two saves racing each other fail with a unique-violation, which the page reports as already saved.
+- **Lead status changes are not in this step.** Captured posts stay `discovered` until scoring exists. Qualified leads is empty by design.
+- **Sign-up and sign-in are one flow.** Accounts are created on first verified sign-in. The sign-up page says so.
+
+### Verification
+
+- The migration applied to the hosted project without errors. Function bodies are checked for syntax when created, but column and logic errors show only when the function runs. Treat the capture function as untested until a capture succeeds.
+- Not yet run: `pnpm` checks, browser tests, database rule tests, and the manual capture flow.
+
+### Known gaps
+
+- Outreach, CRM pipeline, Follow-ups and Analytics are still planned. They depend on scoring, drafting, approval and sending.
+- Database rule tests for `capture_manual_post` are not written. They need the local stack and Docker.
+- A signed-in browser test needs a seeded account. Not built yet.
+- A member with no workspace would see "Your session has ended" on capture. The workspace is created at sign-in, so this should not happen in normal use.
+- The navigation highlights Qualified leads while viewing a lead opened from Discover.
+- The 002 entry above (dated 2026-12-17) mentions an `AuthShell` and a `/sign-up` page. When this step started, the repository had no `AuthShell` component and no sign-up page, so that entry does not match the code. Check it against the code before relying on it.
+
+### Next
+
+1. Finish the owner checklist: email template, auth URLs, email sign-up, Chromium.
+2. Run the checks listed in `docs/setup/owner-steps.md` and send the output.
+3. Manually test the flow, then fix what it reveals.
+4. Write database tests for `capture_manual_post` when Docker is available.
+

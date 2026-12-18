@@ -25,8 +25,8 @@ export const NAV_GROUPS: readonly NavGroup[] = [
   {
     label: "Pipeline",
     items: [
-      { label: "Discover", href: null },
-      { label: "Qualified leads", href: null },
+      { label: "Discover", href: "/dashboard/discover" },
+      { label: "Qualified leads", href: "/dashboard/leads" },
       { label: "Outreach", href: null },
       { label: "CRM pipeline", href: null },
       { label: "Follow-ups", href: null },

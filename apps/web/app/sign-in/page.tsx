@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { AuthShell } from "@/components/brand/auth-shell";
+import { BrandMark } from "@/components/brand/brand-mark";
 import { SignInForm } from "./sign-in-form";
 
 /** Plain-language notices for the errors the callback can send back. */
@@ -15,16 +15,23 @@ interface SignInPageProps {
 
 export default function SignInPage({ searchParams }: SignInPageProps) {
   return (
-    <AuthShell
-      title="Sign in to LeadClaw"
-      summary="We email you a one-time code and link. There is no password to remember."
-      footer={{ prompt: "New here?", label: "Create an account", href: "/sign-up" }}
-    >
-      <Suspense fallback={null}>
-        <Notice searchParams={searchParams} />
-      </Suspense>
-      <SignInForm />
-    </AuthShell>
+    <main className="flex flex-1 items-center justify-center px-6 py-16">
+      <div className="rise w-full max-w-sm space-y-10">
+        <div className="space-y-4 text-center">
+          <BrandMark className="mx-auto size-12 text-foreground" />
+          <h1 className="font-display text-4xl tracking-tight">Sign in to LeadClaw</h1>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            We email you a one-time code. There is no password to remember.
+          </p>
+        </div>
+        <Suspense fallback={null}>
+          <Notice searchParams={searchParams} />
+        </Suspense>
+        <div className="rounded-2xl border border-border bg-surface p-6 shadow-xs">
+          <SignInForm />
+        </div>
+      </div>
+    </main>
   );
 }
 

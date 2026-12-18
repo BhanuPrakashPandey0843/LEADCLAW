@@ -5,12 +5,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { Field } from "@/components/ui/field";
 import { Input, Textarea } from "@/components/ui/input";
+import { handOff } from "@/lib/form-submit";
 import { createSearch, type SearchFormState } from "./actions";
 
 const initialState: SearchFormState = { status: "idle" };
 
 export function SearchForm() {
-  const [state, action, pending] = useActionState(createSearch, initialState);
+  const [state, formAction, pending] = useActionState(createSearch, initialState);
   const formRef = useRef<HTMLFormElement>(null);
   const errors = state.fieldErrors ?? {};
 
@@ -26,7 +27,7 @@ export function SearchForm() {
         <CardDescription>One phrase per line. A post must match at least one of them to be considered.</CardDescription>
       </div>
 
-      <form ref={formRef} action={action} className="space-y-6">
+      <form ref={formRef} onSubmit={handOff(formAction)} className="space-y-6">
         <Field label="Name" htmlFor="search-name" error={errors.name}>
           <Input id="search-name" name="name" placeholder="Website builds" maxLength={120} required />
         </Field>

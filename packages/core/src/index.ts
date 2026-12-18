@@ -1,5 +1,6 @@
 export const APP_NAME = "LeadClaw AI";
 
+export * from "./capture";
 export * from "./env";
 export * from "./form";
 export * from "./lead";

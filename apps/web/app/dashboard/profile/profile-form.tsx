@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { Field } from "@/components/ui/field";
 import { Input, Textarea, selectClassName } from "@/components/ui/input";
+import { handOff } from "@/lib/form-submit";
 import type { StoredProfile } from "@/lib/data";
 import { saveProfile, type ProfileFormState } from "./actions";
 
@@ -36,7 +37,7 @@ function newRow(values: Partial<Omit<ServiceRow, "key">> = {}): ServiceRow {
 const initialState: ProfileFormState = { status: "idle" };
 
 export function ProfileForm({ profile }: { readonly profile: StoredProfile | null }) {
-  const [state, action, pending] = useActionState(saveProfile, initialState);
+  const [state, formAction, pending] = useActionState(saveProfile, initialState);
   const [services, setServices] = useState<ServiceRow[]>(() =>
     (profile?.services ?? []).map((service) =>
       newRow({
@@ -68,7 +69,7 @@ export function ProfileForm({ profile }: { readonly profile: StoredProfile | nul
   );
 
   return (
-    <form action={action} className="space-y-8">
+    <form onSubmit={handOff(formAction)} className="space-y-8">
       <Card className="space-y-6">
         <div className="space-y-1">
           <CardTitle>About you</CardTitle>

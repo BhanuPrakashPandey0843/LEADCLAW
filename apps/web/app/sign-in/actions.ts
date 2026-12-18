@@ -17,6 +17,14 @@ export interface CodeState {
 const emailSchema = z.email({ error: "Enter a valid email address" }).max(320, "Use an email under 320 characters");
 const codeSchema = z.string().regex(/^\d{6,8}$/, "Enter the code from your email");
 
+/** Turns an auth error code into a message a member can act on. */
+function sendFailureMessage(code: string | undefined): string {
+  if (code === "over_email_send_rate_limit" || code === "over_request_rate_limit") {
+    return "Too many codes were requested for this email. Wait a few minutes, then try again.";
+  }
+  return "We could not send the email. Wait a minute and try again.";
+}
+
 /** Emails a one-time link and code. Creating the account on first use is intentional. */
 export async function requestSignInLink(_previous: SignInState, formData: FormData): Promise<SignInState> {
   const email = String(formData.get("email") ?? "").trim();
@@ -34,7 +42,13 @@ export async function requestSignInLink(_previous: SignInState, formData: FormDa
     },
   });
   if (error) {
-    return { status: "error", email, message: "We could not send the email. Wait a minute and try again." };
+    // The real reason is written to the server log. The member sees a plain-language message only.
+    console.error("[auth] could not send the sign-in code", {
+      status: error.status,
+      code: error.code,
+      message: error.message,
+    });
+    return { status: "error", email, message: sendFailureMessage(error.code) };
   }
   return { status: "sent", email: parsed.data };
 }

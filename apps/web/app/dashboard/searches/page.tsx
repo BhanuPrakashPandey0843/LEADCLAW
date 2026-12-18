@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Badge, Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { loadSearchQueries, type StoredSearch } from "@/lib/data";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { deleteSearch, setSearchEnabled } from "./actions";
+import { setSearchEnabled } from "./actions";
+import { DeleteSearchForm } from "./delete-search-form";
 import { SearchForm } from "./search-form";
 
 export default function SearchesPage() {
@@ -86,11 +87,7 @@ function SearchItem({ search }: { readonly search: StoredSearch }) {
             {search.enabled ? "Pause" : "Resume"}
           </Button>
         </form>
-        <form action={deleteSearch.bind(null, search.id)}>
-          <Button type="submit" variant="ghost" size="sm">
-            Delete
-          </Button>
-        </form>
+        <DeleteSearchForm id={search.id} name={search.name} />
       </div>
     </Card>
   );

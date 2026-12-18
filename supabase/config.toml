@@ -15,6 +15,7 @@ major_version = 17
 [auth]
 enabled = true
 site_url = "http://localhost:3000"
+enable_signup = true
 # Without this, the emailed link cannot return to the app's callback.
 additional_redirect_urls = ["http://localhost:3000/auth/callback"]
 
