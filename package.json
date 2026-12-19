@@ -17,8 +17,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "worker:dev": "pnpm --filter @leadclaw/worker dev",
-    "validate": "pnpm typecheck && pnpm lint && pnpm test && pnpm build",
-    "postinstall": "prisma skills sync || exit 0"
+    "validate": "pnpm typecheck && pnpm lint && pnpm test && pnpm build"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.0",
